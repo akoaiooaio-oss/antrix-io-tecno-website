@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nandani ❤️ Antriksh - A Love Story</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0f0f0f;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .font-dancing {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #d4a574, #8b4513);
+            border-radius: 5px;
+        }
+
+        /* Heart Animation */
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: rgba(212, 165, 116, 0.3);
+            animation: float 15s infinite ease-in-out;
+            font-size: 20px;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Chocolate Box Animation */
+        .chocolate-box {
+            width: 300px;
+            height: 300px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: boxFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes boxFloat {
+            0%, 100% { transform: translateY(0px) rotateY(0deg); }
+            50% { transform: translateY(-20px) rotateY(5deg); }
+        }
+
+        .box-lid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #8b4513 0%, #d2691e 50%, #8b4513 100%);
+            transform-origin: top;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        .box-lid::before {
+            content: '🎀';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 60px;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+
+        .box-lid.open {
+            transform: rotateX(-110deg);
+        }
+
+        .box-base {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #5d4037 0%, #8d6e63 100%);
+            border-radius: 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 10px;
+            padding: 20px;
+            box-shadow: inset 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .chocolate {
+            background: radial-gradient(circle at 30% 30%, #d4a574, #8b4513);
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .chocolate:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+        }
+
+        .chocolate::after {
+            content: attr(data-message);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            background: rgba(255,255,255,0.95);
+            color: #8b4513;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            font-weight: 600;
+        }
+
+        .chocolate:hover::after {
+            transform: translateX(-50%) scale(1);
+            opacity: 1;
+            bottom: 120%;
+        }
+
+        /* Text Reveal Animation */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Parallax Container */
+        .parallax-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(45deg, #d4a574, #f4e4c1, #d4a574);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Timeline */
+        .timeline-item {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #d4a574, transparent);
+            transform: translateX(-50%);
+        }
+
+        /* Cursor Effect */
+        .cursor-heart {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: cursorFloat 1s ease-out forwards;
+        }
+
+        @keyframes cursorFloat {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -100px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Button Styles */
+        .love-btn {
+            background: linear-gradient(45deg, #d4a574, #8b4513);
+            border: none;
+            padding: 15px 40px;
+            color: white;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.4);
+        }
+
+        .love-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.6);
+        }
+
+        .love-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .love-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Photo Gallery */
+        .photo-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            border-radius: 20px;
+            padding: 20px;
+            transform: rotate(-3deg);
+            transition: all 0.4s ease;
+        }
+
+        .photo-card:hover {
+            transform: rotate(0deg) scale(1.05);
+            z-index: 10;
+        }
+
+        .photo-card:nth-child(even) {
+            transform: rotate(3deg);
+        }
+
+        .photo-card:nth-child(even):hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #d4a574;
+            position: absolute;
+            animation: confettiFall 3s linear forwards;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Hearts Background -->
+    <div class="heart-bg" id="heartBg"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/50 backdrop-blur-md border-b border-white/10">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="font-dancing text-2xl text-amber-400">N & A</div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#story" class="text-white/80 hover:text-amber-400 transition">Our Story</a>
+                <a href="#chocolates" class="text-white/80 hover:text-amber-400 transition">Sweet Moments</a>
+                <a href="#memories" class="text-white/80 hover:text-amber-400 transition">Memories</a>
+                <a href="#love" class="text-white/80 hover:text-amber-400 transition">Forever</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="parallax-section relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black z-10"></div>
+        <div class="container mx-auto px-6 text-center relative z-20">
+            <h1 class="font-dancing text-6xl md:text-8xl mb-4 reveal-text gradient-text">
+                Nandani & Antriksh
+            </h1>
+            <p class="font-playfair text-xl md:text-2xl text-amber-200/80 mb-8 reveal-text" style="transition-delay: 0.2s">
+                A Love Story Sweeter Than Chocolate
+            </p>
+            <div class="reveal-text" style="transition-delay: 0.4s">
+                <button onclick="scrollToSection('story')" class="love-btn">
+                    Begin Our Journey 💕
+                </button>
+            </div>
+        </div>
+        
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-amber-500/20 rounded-full blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-rose-500/20 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section id="story" class="py-20 relative">
+        <div class="container mx-auto px-6">
+            <h2 class="font-playfair text-4xl md:text-5xl text-center mb-16 reveal-text gradient-text">
+                Our Love Timeline
+            </h2>
+            
+            <div class="relative max-w-4xl mx-auto">
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-item mb-12 flex items-center justify-end pr-8 md:pr-0 md:justify-between">
+                    <div class="hidden md:block w-5/12"></div>
+                    <div class="w-4 h-4 bg-amber-400 rounded-full z-10 shadow-lg shadow-amber-400/50"></div>
+                    <div class="w-full md:w-5/12 pl-8 md:pl-0">
+                        <div class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 hover:border-amber-400/50 transition">
+                            <h3 class="font-dancing text-2xl text-amber-400 mb-2">The First Meeting</h3>
+                            <p class="text-gray-300">When eyes met across the room, and the world stopped for just a moment. That spark, that connection—destiny had arrived.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item mb-12 flex items-center justify-start pl-8 md:pl-0 md:justify-between">
+                    <div class="w-full md:w-5/12 pr-8 text-right">
+                        <div class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 hover:border-amber-400/50 transition">
+                            <h3 class="font-dancing text-2xl text-amber-400 mb-2">First Date</h3>
+                            <p class="text-gray-300">Coffee, conversations, and the sweet realization that we never wanted the day to end. Every moment felt like magic.</p>
+                        </div>
+                    </div>
+                    <div class="w-4 h-4 bg-rose-400 rounded-full z-10 shadow-lg shadow-rose-400/50"></div>
+                    <div class="hidden md:block w-5/12"></div>
+                </div>
+
+                <div class="timeline-item mb-12 flex items-center justify-end pr-8 md:pr-0 md:justify-between">
+                    <div class="hidden md:block w-5/12"></div>
+                    <div class="w-4 h-4 bg-amber-400 rounded-full z-10 shadow-lg shadow-amber-400/50"></div>
+                    <div class="w-full md:w-5/12 pl-8 md:pl-0">
+                        <div class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 hover:border-amber-400/50 transition">
+                            <h3 class="font-dancing text-2xl text-amber-400 mb-2">The Proposal</h3>
+                            <p class="text-gray-300">Under the stars, with chocolate in hand and love in heart—the question was asked, and the answer was always yes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item flex items-center justify-start pl-8 md:pl-0 md:justify-between">
+                    <div class="w-full md:w-5/12 pr-8 text-right">
+                        <div class="bg-white/5 backdrop-blur-sm p-6 rounded-2xl border border-white/10 hover:border-amber-400/50 transition">
+                            <h3 class="font-dancing text-2xl text-amber-400 mb-2">Forever Begins</h3>
+                            <p class="text-gray-300">Today, tomorrow, and every day after—writing our story together, one sweet chapter at a time.</p>
+                        </div>
+                    </div>
+                    <div class="w-4 h-4 bg-rose-400 rounded-full z-10 shadow-lg shadow-rose-400/50"></div>
+                    <div class="hidden md:block w-5/12"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chocolate Gift Section -->
+    <section id="chocolates" class="py-20 relative bg-gradient-to-b from-black to-amber-950/20">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="font-playfair text-4xl md:text-5xl mb-4 reveal-text gradient-text">
+                Box of Sweet Memories
+            </h2>
+            <p class="text-gray-300 mb-12 reveal-text">Click the box to open, then hover over each chocolate to reveal a message!</p>
+            
+            <div class="flex justify-center items-center min-h-[400px] reveal-text">
+                <div class="chocolate-box" id="chocolateBox">
+                    <div class="box-lid" onclick="toggleBox()"></div>
+                    <div class="box-base">
+                        <div class="chocolate" data-message="You are my everything 🌟"></div>
+                        <div class="chocolate" data-message="Forever yours 💍"></div>
+                        <div class="chocolate" data-message="My sweet addiction 🍫"></div>
+                        <div class="chocolate" data-message="Love you to the moon 🌙"></div>
+                        <div class="chocolate" data-message="My heart beats for you 💓"></div>
+                        <div class="chocolate" data-message="Together forever 🔒"></div>
+                        <div class="chocolate" data-message="You complete me 🧩"></div>
+                        <div class="chocolate" data-message="My favorite person 👑"></div>
+                        <div class="chocolate" data-message="Eternal love ♾️"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 reveal-text">
+                <p class="font-dancing text-2xl text-amber-400 mb-4">"Life is like a box of chocolates..."</p>
+                <p class="text-gray-400">...and every moment with you is the sweetest surprise</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="memories" class="py-20 relative">
+        <div class="container mx-auto px-6">
+            <h2 class="font-playfair text-4xl md:text-5xl text-center mb-16 reveal-text gradient-text">
+                Precious Moments
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="photo-card reveal-text" style="transition-delay: 0.1s">
+                    <div class="aspect-square bg-gradient-to-br from-amber-200 to-amber-400 rounded-lg flex items-center justify-center text-6xl mb-4">
+                        ☕
+                    </div>
+                    <h3 class="font-dancing text-2xl text-amber-400">Coffee Dates</h3>
+                    <p class="text-sm text-gray-400 mt-2">Where every sip tasted better with you</p>
+                </div>
+
+                <div class="photo-card reveal-text" style="transition-delay: 0.2s">
+                    <div class="aspect-square bg-gradient-to-br from-rose-200 to-rose-400 rounded-lg flex items-center justify-center text-6xl mb-4">
+                        🌅
+                    </div>
+                    <h3 class="font-dancing text-2xl text-rose-400">Sunset Walks</h3>
+                    <p class="text-sm text-gray-400 mt-2">Hand in hand, chasing the horizon</p>
+                </div>
+
+                <div class="photo-card reveal-text" style="transition-delay: 0.3s">
+                    <div class="aspect-square bg-gradient-to-br from-purple-200 to-purple-400 rounded-lg flex items-center justify-center text-6xl mb-4">
+                        🎬
+                    </div>
+                    <h3 class="font-dancing text-2xl text-purple-400">Movie Nights</h3>
+                    <p class="text-sm text-gray-400 mt-2">Your shoulder, my favorite place</p>
+                </div>
+
+                <div class="photo-card reveal-text" style="transition-delay: 0.4s">
+                    <div class="aspect-square bg-gradient-to-br from-blue-200 to-blue-400 rounded-lg flex items-center justify-center text-6xl mb-4">
+                        ✈️
+                    </div>
+                    <h3 class="font-dancing text-2xl text-blue-400">Adventures</h3>
+                    <p class="text-sm text-gray-400 mt-2">Exploring the world, finding home in you</p>
+                </div>
+
+                <div class="photo-card reveal-text" style="transition-delay: 0.5s">
+                    <div class="aspect-square bg-gradient-to-br from-green-200 to-green-400 rounded-lg flex items-center justify-center text-6xl mb-4">
+                        🎂
+                    </div>
+                    <h3 class="font-dancing text-2xl text-green-400">Celebrations</h3>
+                    <p class="text-sm text-gray-400 mt-2">Every day is special with you</p>
+                </div>
+
+                <div class="photo-card reveal-text" style="transition-delay: 0.6s">
+                    <div class="aspect-square bg-gradient-to-br from-pink-200 to-pink-400 rounded-lg flex items-center justify-center text-6xl mb-4">
+                        🏠
+                    </div>
+                    <h3 class="font-dancing text-2xl text-pink-400">Home</h3>
+                    <p class="text-sm text-gray-400 mt-2">Not a place, but a person—you</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Letter Section -->
+    <section id="love" class="py-20 relative bg-gradient-to-t from-amber-950/30 to-black">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <div class="bg-white/5 backdrop-blur-lg rounded-3xl p-8 md:p-12 border border-amber-400/20 shadow-2xl reveal-text">
+                <div class="text-center mb-8">
+                    <span class="text-6xl">💌</span>
+                </div>
+                <h2 class="font-dancing text-4xl md:text-5xl text-center mb-8 text-amber-400">
+                    My Dearest Nandani
+                </h2>
+                <div class="font-playfair text-lg md:text-xl leading-relaxed text-gray-200 space-y-4 text-center">
+                    <p>In a world full of temporary things,</p>
+                    <p>you are my forever.</p>
+                    <p>Like chocolate melts on the tongue,</p>
+                    <p>you dissolve all my worries</p>
+                    <p>and fill my life with sweetness.</p>
+                    <br>
+                    <p>Every moment with you is a gift,</p>
+                    <p>wrapped in laughter,</p>
+                    <p>tied with love,</p>
+                    <p>and sealed with a kiss.</p>
+                    <br>
+                    <p class="font-dancing text-2xl text-amber-400">Forever Yours,</p>
+                    <p class="font-dancing text-xl text-amber-300">Antriksh</p>
+                </div>
+                
+                <div class="mt-12 text-center">
+                    <button onclick="createConfetti()" class="love-btn">
+                        Send Love Back 💝
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center text-gray-500 border-t border-white/10">
+        <p class="font-dancing text-xl text-amber-400/60">Made with ❤️ for Nandani</p>
+        <p class="text-sm mt-2">© 2024 Antriksh - Every love story is beautiful, but ours is my favorite</p>
+    </footer>
+
+    <script>
+        // Create floating hearts background
+        function createHearts() {
+            const heartBg = document.getElementById('heartBg');
+            const hearts = ['❤️', '💕', '💗', '💖', '💝', '🤎', '🧡'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heartBg.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 20000);
+            }, 1000);
+        }
+
+        // Chocolate box toggle
+        function toggleBox() {
+            const lid = document.querySelector('.box-lid');
+            lid.classList.toggle('open');
+            
+            if (lid.classList.contains('open')) {
+                createConfetti();
+            }
+        }
+
+        // Scroll to section
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all reveal elements
+        document.querySelectorAll('.reveal-text, .timeline-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Cursor heart effect
+        document.addEventListener('click', (e) => {
+            const hearts = ['❤️', '💕', '💖'];
+            const heart = document.createElement('div');
+            heart.className = 'cursor-heart';
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = e.pageX + 'px';
+            heart.style.top = e.pageY + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 1000);
+        });
+
+        // Confetti effect
+        function createConfetti() {
+            const colors = ['#d4a574', '#f4e4c1', '#8b4513', '#ff6b6b', '#feca57'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 30);
+            }
+        }
+
+        // Parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.parallax-section');
+            
+            parallaxElements.forEach(el => {
+                const speed = 0.5;
+                el.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Initialize
+        createHearts();
+
+        // Add some ambient floating particles
+        setInterval(() => {
+            if (Math.random() > 0.7) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.width = '4px';
+                particle.style.height = '4px';
+                particle.style.background = 'rgba(212, 165, 116, 0.6)';
+                particle.style.borderRadius = '50%';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = '100%';
+                particle.style.pointerEvents = 'none';
+                particle.style.animation = 'float 10s linear forwards';
+                document.body.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 10000);
+            }
+        }, 2000);
+    </script>
+</body>
+</html>
